@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DGIERO Premium Benchmark Lab - Pure Black & Neon White Edition">
+  <title>DGIERO | Ultra Premium Modern FPS Benchmark</title>
+  <style>
+    :root {
+      --bg-pure: #030303;
+      --bg-card: #0a0a0c;
+      --panel-glass: rgba(14, 14, 18, 0.65);
+      --border-glow: rgba(255, 255, 255, 0.1);
+      --border-active: rgba(255, 255, 255, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --neon-white: #ffffff;
+      --white-glow: 0 0 25px rgba(255, 255, 255, 0.4);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg-pure);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }}
+
+    .ambient-sidebar {
+      position: absolute;
+      bottom: 15%;
+      right: -200px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .topbar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      background: rgba(3, 3, 3, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .topbar-inner {
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-text {
+      font-weight: 900;
+      letter-spacing: 4px;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, #ffffff, #a1a1aa, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      padding: 50px 0;
+      align-items: start;
+    }
+
+    @media (max-width: 968px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      color: #ffffff;
+      text-shadow: var(--white-glow);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+      max-width: 550px;
+    }
+
+    .calculator-card {
+      background: var(--panel-glass);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+      backdrop-filter: blur(12px);
+      position: relative;
+    }
+
+    .calculator-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon-white), transparent);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #fff;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--neon-white);
+      box-shadow: var(--white-glow);
+      border-radius: 2px;
+    }
+
+    .field-wrapper {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .field-wrapper label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .custom-select-box {
+      position: relative;
+    }
+
+    .input-control {
+      width: 100%;
+      background: rgba(8, 8, 10, 0.95);
+      color: #fff;
+      border: 1px solid var(--border-glow);
+      padding: 16px 18px;
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.95rem;
+    }
+
+    .input-control:focus {
+      border-color: var(--border-active);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+      background: #0f0f12;
+    }
+
+    .options-dropdown {
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: #09090b;
+      border: 1px solid var(--border-active);
+      border-radius: 14px;
+      max-height: 250px;
+      overflow-y: auto;
+      z-index: 500;
+      margin-top: 8px;
+      display: none;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.95);
+    }
+
+    .options-dropdown::-webkit-scrollbar, .monitor-stream::-webkit-scrollbar {
+      width: 6px;
+    }
+    .options-dropdown::-webkit-scrollbar-thumb, .monitor-stream::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    .option-cell {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      transition: all 0.15s;
+    }
+
+    .option-cell:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding-left: 22px;
+    }
+
+    .monitor-panel {
+      background: linear-gradient(180deg, rgba(16, 16, 20, 0.65), rgba(4, 4, 5, 0.98));
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.95);
+      position: relative;
+    }
+
+    .monitor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .status-indicator {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-indicator .pulse-node {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-white);
+      box-shadow: var(--white-glow);
+    }
+
+    .search-filter-input {
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 10px 16px;
+      border-radius: 22px;
+      color: #fff;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      max-width: 200px;
+      transition: all 0.2s;
+    }
+
+    .search-filter-input:focus {
+      border-color: var(--neon-white);
+      box-shadow: var(--white-glow);
+    }
+
+    .monitor-stream {
+      display: grid;
+      gap: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .game-metric-row {
+      background: rgba(12, 12, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.02);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .game-metric-row:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateX(4px);
+      background: rgba(22, 22, 26, 0.85);
+    }
+
+    .meta-title h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .meta-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .counter-value {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .counter-value.extreme-tier {
+      color: #ffffff;
+      text-shadow: var(--white-glow);
+    }
+
+    .counter-value span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 30px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 60px;
+      background: #020202;
+    }
+
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg"></div>
+  <div class="ambient-sidebar"></div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg class="brand-logo-svg" width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.75));">
+          <defs>
+            <linearGradient id="chromeShield" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="30%" stop-color="#e4e4e7" />
+              <stop offset="70%" stop-color="#71717a" />
+              <stop offset="100%" stop-color="#18181b" />
+            </linearGradient>
+            <linearGradient id="neonCore" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a1a1aa" />
+              <stop offset="100%" stop-color="#ffffff" />
+            </linearGradient>
+          </defs>
+          <path d="M50 4 L96 82 L4 82 Z" stroke="url(#chromeShield)" stroke-width="5" stroke-linejoin="round" fill="none"/>
+          <path d="M50 16 L84 74 L16 74 Z" fill="url(#chromeShield)" opacity="0.3"/>
+          <path d="M50 16 L76 74 L40 74 Z" fill="url(#chromeShield)" opacity="0.5"/>
+          <path d="M42 34 H54 C62 34 66 38 66 46 C66 54 62 58 54 58 H42 V34 Z" fill="url(#neonCore)"/>
+          <path d="M48 40 V52 H53 C57 42 57 40 53 40 H48 Z" fill="#030303"/>
+        </svg>
+        <span class="brand-text">DGIERO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <main class="hero-grid">
+      <div>
+        <div class="badge">Pure Black & Neon White Platform</div>
+        <h1>Donanımını Seç, <span>Kusursuz Saf Işıkla</span> Canlı Test Et.</h1>
+        <p class="hero-desc">
+          Pure Black mimarisine işlenmiş büyüleyici platin ve neon beyaz ambiyans eşliğinde, listelediğin tüm güncel ve popüler oyunların performans verilerini anlık ve gerçekçi çarpanlarla simüle et.
+        </p>
+
+        <div class="calculator-card">
+          <div class="section-title">Bileşen Seçim Paneli</div>
+
+          <div class="field-wrapper">
+            <label>İşlemci Mimarisi (CPU)</label>
+            <div class="custom-select-box">
+              <input type="text" id="cpuInput" class="input-control" placeholder="İşlemci modelini yazın veya seçin...">
+              <div id="cpuDropdownMenu" class="options-dropdown"></div>
+            </div>
+          </div>
+
+          <div class="field-wrapper">
+            <label>Ekran Kartı Gücü (GPU)</label>
+            <div class="custom-select-box">
+              <input type="text" id="gpuInput" class="input-control" placeholder="Ekran kartı modelini yazın veya seçin...">
+              <div id="gpuDropdownMenu" class="options-dropdown"></div>
+            </div>
+          </div>
+
+          <div class="field-wrapper">
+            <label>Sistem Belleği (RAM)</label>
+            <div class="custom-select-box">
+              <input type="text" id="ramInput" class="input-control" readonly value="32 GB DDR5 Premium">
+              <div id="ramDropdownMenu" class="options-dropdown">
+                <div class="option-cell" data-ram="16">16 GB Ultra RAM</div>
+                <div class="option-cell" data-ram="32">32 GB Ultra RAM</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <aside class="monitor-panel">
+        <div class="monitor-head">
+          <div class="status-indicator">
+            <div class="pulse-node"></div>
+            <span style="font-size: 0.75rem; color: #fff; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;">CANLI FPS MONITORÜ</span>
+          </div>
+          <input type="text" id="gameSearchBox" class="search-filter-input" placeholder="Oyun filtrele...">
+        </div>
+
+        <div id="gameDashboardStream" class="monitor-stream"></div>
+      </aside>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>© 2026 DGIERO • Premium Performance Labs</div>
+      <div style="color: #fff; text-shadow: var(--white-glow); font-weight: bold;">Saf Siyah & Neon Beyaz</div>
+    </div>
+  </footer>
+
+  <script>
+    const cpuCollection = [
+      { name: "Ryzen 7 9800X3D", vPow: 680, rPow: 520 }, 
+      { name: "Ryzen 9 9950X3D", vPow: 660, rPow: 510 }, 
+      { name: "Ryzen 9 9900X3D", vPow: 640, rPow: 495 },
+      { name: "Ryzen 7 7800X3D", vPow: 620, rPow: 470 }, 
+      { name: "Ryzen 9 7950X3D", vPow: 610, rPow: 465 },
+      { name: "Core Ultra 9 285K", vPow: 560, rPow: 440 }, 
+      { name: "Core i9-14900KS", vPow: 575, rPow: 435 }, 
+      { name: "Core i9-14900K / 14900KF", vPow: 550, rPow: 420 },
+      { name: "Ryzen 5 7600", vPow: 410, rPow: 320 }
+    ];
+
+    const gpuCollection = [
+      { name: "RTX 5090", vAdd: 150, rAdd: 250 }, 
+      { name: "RTX 4090", vAdd: 130, rAdd: 220 }, 
+      { name: "RTX 5080", vAdd: 125, rAdd: 210 },
+      { name: "RTX 4080 SUPER", vAdd: 110, rAdd: 185 }, 
+      { name: "RTX 4070 Ti SUPER", vAdd: 95, rAdd: 160 }, 
+      { name: "RTX 4070 SUPER", vAdd: 80, rAdd: 135 }, 
+      { name: "RTX 5060 Ti 16GB", vAdd: 72, rAdd: 118 }, 
+      { name: "RTX 5060 Ti 8GB", vAdd: 70, rAdd: 115 }, 
+      { name: "RTX 4060 Ti 16GB", vAdd: 55, rAdd: 90 }, 
+      { name: "RTX 4060", vAdd: 40, rAdd: 70 }
+    ];
+    const gameCollection = [
+      { id: "grandtheftautov", name: "Grand Theft Auto V", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "reddeadredemption2", name: "Red Dead Redemption 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "minecraft", name: "Minecraft", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "counterstrike2", name: "Counter-Strike 2", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "valorant", name: "Valorant", type: "cpu", baseMult: 1.25, settings: "1080p Competitive Mode" },
+      { id: "leagueoflegends", name: "League of Legends", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "dota2", name: "Dota 2", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "fortnite", name: "Fortnite", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "pubgbattlegrounds", name: "PUBG: Battlegrounds", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "apexlegends", name: "Apex Legends", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "callofdutywarzone", name: "Call of Duty: Warzone", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "callofdutymodernwarfareii", name: "Call of Duty: Modern Warfare II", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "battlefield2042", name: "Battlefield 2042", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "rainbowsixsiege", name: "Rainbow Six Siege", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "overwatch2", name: "Overwatch 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "escapefromtarkov", name: "Escape from Tarkov", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "rust", name: "Rust", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "dayz", name: "DayZ", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "arma3", name: "Arma 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "squad", name: "Squad", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "thewitcher3wildhunt", name: "The Witcher 3: Wild Hunt", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "cyberpunk2077", name: "Cyberpunk 2077", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "skyrim", name: "Skyrim", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "fallout4", name: "Fallout 4", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "falloutnewvegas", name: "Fallout: New Vegas", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "eldenring", name: "Elden Ring", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "darksoulsiii", name: "Dark Souls III", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "darksoulsii", name: "Dark Souls II", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "sekiroshadowsdietwice", name: "Sekiro: Shadows Die Twice", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "baldursgate3", name: "Baldur’s Gate 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "diabloiv", name: "Diablo IV", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "diabloiii", name: "Diablo III", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "pathofexile", name: "Path of Exile", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "starfield", name: "Starfield", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "assassinscreedvalhalla", name: "Assassin’s Creed Valhalla", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "assassinscreedodyssey", name: "Assassin’s Creed Odyssey", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "assassinscreedorigins", name: "Assassin’s Creed Origins", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "farcry6", name: "Far Cry 6", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "farcry5", name: "Far Cry 5", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "watchdogs2", name: "Watch Dogs 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "metalgearsolidv", name: "Metal Gear Solid V", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "hitman3", name: "Hitman 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "gtasanandreas", name: "GTA San Andreas", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "gtaiv", name: "GTA IV", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "reddeadredemption", name: "Red Dead Redemption", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "forzahorizon5", name: "Forza Horizon 5", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "needforspeedheat", name: "Need for Speed Heat", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "needforspeedunbound", name: "Need for Speed Unbound", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "assettocorsa", name: "Assetto Corsa", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "f124", name: "F1 24", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "civilizationvi", name: "Civilization VI", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "civilizationv", name: "Civilization V", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "ageofempiresiv", name: "Age of Empires IV", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "ageofempiresiide", name: "Age of Empires II: DE", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "starcraftii", name: "StarCraft II", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "totalwarwarhammeriii", name: "Total War: Warhammer III", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "heartsofironiv", name: "Hearts of Iron IV", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "companyofheroes3", name: "Company of Heroes 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "thesims4", name: "The Sims 4", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "eurotrucksimulator2", name: "Euro Truck Simulator 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "americantrucksimulator", name: "American Truck Simulator", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "farmingsimulator22", name: "Farming Simulator 22", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "stardewvalley", name: "Stardew Valley", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "terraria", name: "Terraria", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "hades", name: "Hades", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "hollowknight", name: "Hollow Knight", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "celeste", name: "Celeste", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "deadcells", name: "Dead Cells", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "cuphead", name: "Cuphead", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "undertale", name: "Undertale", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "oriandtheblindforest", name: "Ori and the Blind Forest", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "oriandthewillofthewisps", name: "Ori and the Will of the Wisps", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "subnautica", name: "Subnautica", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "subnauticabelowzero", name: "Subnautica Below Zero", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "valheim", name: "Valheim", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "theforest", name: "The Forest", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "sonsoftheforest", name: "Sons of the Forest", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "phasmophobia", name: "Phasmophobia", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "deadbydaylight", name: "Dead by Daylight", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "residentevil4remake", name: "Resident Evil 4 Remake", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "residentevilvillage", name: "Resident Evil Village", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "outlast", name: "Outlast", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "amnesiathedarkdescent", name: "Amnesia: The Dark Descent", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "amongus", name: "Among Us", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "fallguys", name: "Fall Guys", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "rocketleague", name: "Rocket League", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "worldofwarcraft", name: "World of Warcraft", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "finalfantasyxiv", name: "Final Fantasy XIV", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "genshinimpact", name: "Genshin Impact", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "lostark", name: "Lost Ark", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "blackdesertonline", name: "Black Desert Online", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "guildwars2", name: "Guild Wars 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "roblox", name: "Roblox", type: "cpu", baseMult: 0.85, settings: "1080p Competitive Mode" },
+      { id: "warthunder", name: "War Thunder", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "worldoftanks", name: "World of Tanks", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "warframe", name: "Warframe", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "paladins", name: "Paladins", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "smite", name: "Smite", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "teamfortress2", name: "Team Fortress 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "left4dead2", name: "Left 4 Dead 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "halflife", name: "Half-Life", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "halflife2", name: "Half-Life 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "portal", name: "Portal", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "portal2", name: "Portal 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "garrysmod", name: "Garry’s Mod", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "insurgencysandstorm", name: "Insurgency: Sandstorm", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "hellletloose", name: "Hell Let Loose", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "readyornot", name: "Ready or Not", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "battlefieldv", name: "Battlefield V", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "battlefield1", name: "Battlefield 1", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "battlefield4", name: "Battlefield 4", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "doometernal", name: "Doom Eternal", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "wolfensteiniithenewcolossus", name: "Wolfenstein II: The New Colossus", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "crysis3", name: "Crysis 3", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "mafiadefinitiveedition", name: "Mafia: Definitive Edition", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "lanoire", name: "L.A. Noire", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "sleepingdogs", name: "Sleeping Dogs", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "dishonored2", name: "Dishonored 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "prey2017", name: "Prey (2017)", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "bioshockinfinite", name: "Bioshock Infinite", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "metroexodus", name: "Metro Exodus", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "stalker2", name: "S.T.A.L.K.E.R. 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "theelderscrollsonline", name: "The Elder Scrolls Online", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "dragonageinquisition", name: "Dragon Age: Inquisition", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "masseffectlegendaryedition", name: "Mass Effect Legendary Edition", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "kingdomcomedeliverance", name: "Kingdom Come: Deliverance", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "mountbladeiibannerlord", name: "Mount & Blade II: Bannerlord", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "rimworld", name: "RimWorld", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "factorio", name: "Factorio", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "oxygennotincluded", name: "Oxygen Not Included", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "citiesskylinesii", name: "Cities: Skylines II", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "planetzoo", name: "Planet Zoo", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "planetcoaster", name: "Planet Coaster", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "snowrunner", name: "SnowRunner", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "beamngdrive", name: "BeamNG.drive", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "assettocorsacompetizione", name: "Assetto Corsa Competizione", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "thecrewmotorfest", name: "The Crew Motorfest", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "forzamotorsport2023", name: "Forza Motorsport (2023)", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "dirtrally20", name: "DiRT Rally 2.0", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "wrcgenerations", name: "WRC Generations", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "tonyhawksproskater12", name: "Tony Hawk’s Pro Skater 1+2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "skate3", name: "Skate 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "fifa23", name: "FIFA 23", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "efootball2024", name: "eFootball 2024", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "nba2k24", name: "NBA 2K24", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "wwe2k24", name: "WWE 2K24", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "projectzomboid", name: "Project Zomboid", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "7daystodie", name: "7 Days to Die", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "scum", name: "SCUM", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "thelongdark", name: "The Long Dark", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "greenhell", name: "Green Hell", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "raft", name: "Raft", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "nomanssky", name: "No Man’s Sky", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "astroneer", name: "Astroneer", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "satisfactory", name: "Satisfactory", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "detroitbecomehuman", name: "Detroit: Become Human", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "alanwake2", name: "Alan Wake 2", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "control", name: "Control", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "deadspaceremake", name: "Dead Space Remake", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "alienisolation", name: "Alien: Isolation", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "soma", name: "SOMA", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "devour", name: "Devour", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "back4blood", name: "Back 4 Blood", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "worldwarz", name: "World War Z", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "payday3", name: "Payday 3", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "thedivision2", name: "The Division 2", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "ghostreconbreakpoint", name: "Ghost Recon Breakpoint", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "armareforger", name: "Arma Reforger", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "escapefromtarkovarena", name: "Escape from Tarkov Arena", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "honkaistarrail", name: "Honkai: Star Rail", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "zenlesszonezero", name: "Zenless Zone Zero", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "toweroffantasy", name: "Tower of Fantasy", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "microsoftflightsimulator", name: "Microsoft Flight Simulator", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "carmechanicsimulator", name: "Car Mechanic Simulator", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "houseflipper", name: "House Flipper", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "powerwashsimulator", name: "PowerWash Simulator", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "trainsimworld4", name: "Train Sim World 4", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "xplane12", name: "X-Plane 12", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "starwarsjedisurvivor", name: "Star Wars Jedi: Survivor", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "legostarwarstheskywalkersaga", name: "Lego Star Wars: The Skywalker Saga", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "marvelsspidermanremastered", name: "Marvel’s Spider-Man Remastered", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "spidermanmilesmorales", name: "Spider-Man: Miles Morales", type: "gpu", baseMult: 0.28, settings: "1080p Ultra / Ray-Tracing" },
+      { id: "guardiansofthegalaxy", name: "Guardians of the Galaxy", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "mortalkombat12023", name: "Mortal Kombat 1 (2023)", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "tekken8", name: "Tekken 8", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "streetfighter6", name: "Street Fighter 6", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "dragonballfighterz", name: "Dragon Ball FighterZ", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "hadesii", name: "Hades II", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "discoelysium", name: "Disco Elysium", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "inscryption", name: "Inscryption", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "slaythespire", name: "Slay the Spire", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+      { id: "kenshi", name: "Kenshi", type: "mixed", baseMult: 0.55, settings: "1080p High Settings" },
+    ];
+
+    let currentCpu = cpuCollection[3]; 
+    let currentGpu = gpuCollection[6]; 
+    let ramMultiplier = 1.15;
+
+    function buildMenuDropdown(inputId, menuId, dataset, type) {
+      const input = document.getElementById(inputId);
+      const menu = document.getElementById(menuId);
+
+      function refreshElements(query = "") {
+        menu.innerHTML = "";
+        const cleanQuery = query.toLowerCase().trim();
+        const filtered = dataset.filter(x => x.name.toLowerCase().includes(cleanQuery));
+
+        if(filtered.length === 0) {
+          menu.innerHTML = '<div class="option-cell" style="color:var(--text-muted); pointer-events:none;">Sonuç bulunamadı</div>';
+          return;
+        }
+
+        filtered.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'option-cell';
+          row.innerText = item.name;
+          row.addEventListener('click', () => {
+            input.value = item.name;
+            menu.style.display = 'none';
+            if(type === 'cpu') currentCpu = item;
+            if(type === 'gpu') currentGpu = item;
+            recalculateFPS();
+          });
+          menu.appendChild(row);
+        });
+      }
+
+      input.addEventListener('focus', () => {
+        document.querySelectorAll('.options-dropdown').forEach(m => m.style.display = 'none');
+        menu.style.display = 'block';
+        refreshElements(input.value);
+      });
+
+      input.addEventListener('input', () => refreshElements(input.value));
+      document.addEventListener('click', (e) => {
+        if(!input.contains(e.target) && !menu.contains(e.target)) menu.style.display = 'none';
+      });
+
+      if(type === 'cpu') input.value = currentCpu.name;
+      if(type === 'gpu') input.value = currentGpu.name;
+    }
+
+    function initRamController() {
+      const input = document.getElementById('ramInput');
+      const menu = document.getElementById('ramDropdownMenu');
+
+      input.addEventListener('focus', () => {
+        document.querySelectorAll('.options-dropdown').forEach(m => m.style.display = 'none');
+        menu.style.display = 'block';
+      });
+
+      menu.querySelectorAll('.option-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          input.value = cell.innerText;
+          ramMultiplier = cell.dataset.ram === "32" ? 1.15 : 1.0;
+          menu.style.display = 'none';
+          recalculateFPS();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if(!input.contains(e.target) && !menu.contains(e.target)) menu.style.display = 'none';
+      });
+    }
+
+    function createGameDashboard() {
+      const container = document.getElementById('gameDashboardStream');
+      container.innerHTML = "";
+
+      gameCollection.forEach(game => {
+        const row = document.createElement('div');
+        row.className = 'game-metric-row';
+        row.setAttribute('data-search-key', game.name.toLowerCase());
+        row.innerHTML = `
+          <div class="meta-title">
+            <h3>${game.name}</h3>
+            <p>${game.settings}</p>
+          </div>
+          <div class="counter-value" id="game_fps_${game.id}">-- <span>FPS</span></div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function recalculateFPS() {
+      if(!currentCpu || !currentGpu) return;
+
+      gameCollection.forEach(game => {
+        let rawFps = 0;
+        if (game.type === "cpu") {
+          rawFps = (currentCpu.vPow * 1.15 + currentGpu.vAdd * 0.45) * game.baseMult;
+        } else if (game.type === "gpu") {
+          rawFps = (currentCpu.rPow * 0.35 + currentGpu.rAdd * 1.3) * game.baseMult;
+        } else {
+          rawFps = (currentCpu.vPow * 0.65 + currentGpu.rAdd * 0.8) * game.baseMult;
+        }
+
+        let dynamicFps = Math.round(rawFps * ramMultiplier);
+        const element = document.getElementById(`game_fps_${game.id}`);
+        if(element) {
+          element.innerHTML = `${dynamicFps} <span>FPS</span>`;
+          if(dynamicFps > 400) {
+            element.className = "counter-value extreme-tier";
+          } else {
+            element.className = "counter-value";
+          }
+        }
+      });
+    }
+
+    document.getElementById('gameSearchBox').addEventListener('input', function(e) {
+      const needle = e.target.value.toLowerCase().trim();
+      document.querySelectorAll('.game-metric-row').forEach(row => {
+        const key = row.getAttribute('data-search-key');
+        row.style.display = key.includes(needle) ? 'flex' : 'none';
+      });
+    });
+
+    createGameDashboard();
+    buildMenuDropdown('cpuInput', 'cpuDropdownMenu', cpuCollection, 'cpu');
+    buildMenuDropdown('gpuInput', 'gpuDropdownMenu', gpuCollection, 'gpu');
+    initRamController();
+    recalculateFPS();
+  </script>
+</body>
+</html>
